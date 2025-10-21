@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,7 +55,7 @@ const Navbar = () => {
           whileTap={{ scale: 0.98 }}
           className="hidden md:block px-5 py-2 rounded-full bg-linear-to-r from-indigo-500 to-pink-500 text-white font-semibold shadow-lg shadow-pink-500/30 transition"
         >
-          Join Us
+           <Link href="/login">Login</Link>
         </motion.button>
 
         {/* Mobile Menu Toggle */}
@@ -90,9 +91,10 @@ const Navbar = () => {
                 whileHover={{ scale: 1.05 }}
                 className="px-5 py-2 rounded-full bg-linear-to-r from-indigo-500 to-pink-500 text-white font-semibold"
               >
-                Join Us
+                <Link href="/login">Login</Link>
               </motion.button>
             </ul>
+        
           </motion.div>
         )}
       </AnimatePresence>
