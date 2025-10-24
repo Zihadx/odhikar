@@ -8,7 +8,7 @@ const involvementOptions = [
     title: "Volunteer",
     description:
       "Join our community of changemakers and make a tangible difference on the ground.",
-    linear: "from-indigo-500 to-pink-500",
+    linear: "from-indigo-500 via-pink-500 to-rose-400",
     action: "Sign Up",
   },
   {
@@ -16,7 +16,7 @@ const involvementOptions = [
     title: "Donate",
     description:
       "Support our mission financially to help more people access their rights and opportunities.",
-    linear: "from-green-400 to-blue-500",
+    linear: "from-green-400 via-teal-400 to-blue-500",
     action: "Donate Now",
   },
   {
@@ -24,7 +24,7 @@ const involvementOptions = [
     title: "Advocate",
     description:
       "Raise awareness, participate in campaigns, and amplify voices that need to be heard.",
-    linear: "from-yellow-400 to-orange-500",
+    linear: "from-yellow-400 via-orange-400 to-red-400",
     action: "Get Started",
   },
 ];
@@ -33,7 +33,7 @@ const GetInvolved = () => {
   return (
     <section className="relative py-20 bg-gray-950 overflow-hidden">
       {/* Background Aura */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-tr from-indigo-900/20 via-pink-900/10 to-yellow-900/10 blur-3xl"></div>
+      <div className="absolute inset-0 -z-10 bg-[radial-linear(ellipse_at_top_left,rgba(99,102,241,0.08),transparent 50%),radial-linear(ellipse_at_bottom_right,rgba(236,72,153,0.08),transparent 50%)] blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-6 text-center">
         {/* Section Title */}
@@ -44,7 +44,7 @@ const GetInvolved = () => {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300">
             How You Can Help
           </h2>
           <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg md:text-xl font-light">
@@ -63,7 +63,10 @@ const GetInvolved = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: i * 0.2 }}
                 viewport={{ once: true }}
-                className="flex flex-col items-center text-center p-8 bg-black/60 backdrop-blur-md rounded-3xl shadow-xl hover:scale-105 transition-transform duration-300"
+                className="flex flex-col items-center text-center p-8 
+                           bg-white/5 backdrop-blur-xl border border-white/10 
+                           rounded-3xl shadow-[0_0_60px_rgba(236,72,153,0.1)]
+                           hover:scale-105 transition-transform duration-300 cursor-pointer"
               >
                 <div
                   className={`p-5 rounded-full mb-5 bg-linear-to-tr ${linear} text-white shadow-lg`}

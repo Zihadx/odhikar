@@ -6,22 +6,22 @@ const stats = [
   {
     label: "Lives Touched",
     value: 12500,
-    linear: "from-indigo-500 to-pink-500",
+    linear: "from-indigo-500 via-pink-500 to-rose-400",
   },
   {
     label: "Petitions Signed",
     value: 8300,
-    linear: "from-green-400 to-blue-500",
+    linear: "from-green-400 via-teal-400 to-blue-500",
   },
   {
     label: "Volunteers Engaged",
     value: 4200,
-    linear: "from-yellow-400 to-orange-500",
+    linear: "from-yellow-400 via-orange-400 to-red-400",
   },
   {
     label: "Projects Completed",
     value: 115,
-    linear: "from-purple-400 to-pink-500",
+    linear: "from-purple-400 via-pink-400 to-rose-500",
   },
 ];
 
@@ -48,9 +48,9 @@ const ImpactStats = () => {
   return (
     <section className="relative py-20 bg-gray-950 overflow-hidden">
       {/* Background Aura */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-tr from-indigo-900/20 via-pink-900/10 to-yellow-900/10 blur-3xl"></div>
+      <div className="absolute inset-0 -z-10 bg-[radial-linear(ellipse_at_top_left,rgba(99,102,241,0.08),transparent 50%),radial-linear(ellipse_at_bottom_right,rgba(236,72,153,0.08),transparent 50%)] blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-6 text-center">
+      <div className="max-w-7xl mx-auto px-4 text-center">
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -59,7 +59,7 @@ const ImpactStats = () => {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300">
             Our Impact in Numbers
           </h2>
           <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg md:text-xl font-light">
@@ -76,10 +76,10 @@ const ImpactStats = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: i * 0.2 }}
               viewport={{ once: true }}
-              className={`flex flex-col items-center justify-center p-8 rounded-3xl bg-black/60 backdrop-blur-md shadow-xl hover:scale-105 transition-transform duration-300`}
+              className="flex flex-col items-center justify-center p-8 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_60px_rgba(236,72,153,0.1)] hover:scale-105 transition-transform duration-300 cursor-pointer"
             >
               <h3
-                className={`text-4xl md:text-5xl font-extrabold bg-linear-to-tr ${linear} bg-clip-text text-transparent`}
+                className={`text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-linear-to-tr ${linear}`}
               >
                 {counts[i].toLocaleString()}
               </h3>

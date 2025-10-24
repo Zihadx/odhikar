@@ -60,7 +60,7 @@ export default function LoginPage() {
 
           <Button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-90 transition rounded-xl py-3 text-lg"
+            className="w-full flex items-center justify-center gap-2 bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-90 transition rounded-xl py-3 text-lg"
           >
             <LogIn size={20} />
             Log In

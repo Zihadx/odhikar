@@ -7,19 +7,21 @@ const feedItems = [
     platform: "Instagram",
     username: "@humanrightsorg",
     content:
-      "Celebrating our volunteers across the globe! 🌎 Together, we make a difference.",
+      "Celebrating our volunteers across the globe! 🌍 Together, we make a difference.",
     icon: Instagram,
     link: "#",
     date: "Oct 18, 2025",
+    linear: "from-pink-500/40 via-purple-500/40 to-yellow-400/40",
   },
   {
     platform: "Twitter",
     username: "@HR_Updates",
     content:
-      "Our latest campaign reached 50k people worldwide! #HumanRights #Empowerment",
+      "Our latest campaign reached 50k+ people worldwide! ✊ #HumanRights #Change",
     icon: Twitter,
     link: "#",
     date: "Oct 15, 2025",
+    linear: "from-sky-500/40 via-blue-500/40 to-indigo-400/40",
   },
   {
     platform: "Discord",
@@ -29,64 +31,91 @@ const feedItems = [
     icon: MessageCircle,
     link: "#",
     date: "Oct 12, 2025",
+    linear: "from-indigo-500/40 via-violet-500/40 to-fuchsia-400/40",
   },
 ];
 
 const SocialFeed = () => {
   return (
-    <section className="relative py-24 bg-gray-950 overflow-hidden">
-      {/* Background Aura */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-tr from-indigo-900/20 via-pink-900/10 to-yellow-900/10 blur-3xl"></div>
+    <section className="relative py-28 bg-black text-white overflow-hidden">
+      {/* Glowing Background Auras */}
+      <div className="absolute top-0 left-0 w-[420px] h-[420px] bg-pink-600/20 blur-[130px] rounded-full"></div>
+      <div className="absolute right-0 bottom-0 w-[420px] h-[420px] bg-indigo-600/20 blur-[130px] rounded-full"></div>
 
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
-            Community Feed
-          </h2>
-          <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg md:text-xl font-light">
-            Stay connected with our community across Instagram, Twitter, and
-            Discord.
-          </p>
-        </motion.div>
+      {/* Section Title */}
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+        className="text-center mb-20 px-6"
+      >
+        <h2 className="text-4xl md:text-5xl font-extrabold bg-linear-to-r from-pink-400 via-violet-400 to-blue-300 bg-clip-text text-transparent">
+          Community Feed
+        </h2>
+        <p className="mt-3 text-gray-300 max-w-2xl mx-auto text-lg font-light">
+          Real social voices from our global community — live and engaged.
+        </p>
+      </motion.div>
 
-        {/* Feed Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {feedItems.map(
-            ({ platform, username, content, icon: Icon, link, date }, i) => (
-              <motion.a
-                key={i}
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.2 }}
-                viewport={{ once: true }}
-                className="flex flex-col items-start p-6 bg-black/60 backdrop-blur-md rounded-3xl shadow-xl hover:scale-105 transition-transform duration-300 cursor-pointer"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-full bg-linear-to-tr from-indigo-400 via-pink-400 to-yellow-300 text-white shadow-lg">
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-bold">{platform}</h4>
-                    <p className="text-gray-400 text-sm">{username}</p>
-                  </div>
+      {/* Floating Feed Bubbles */}
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-6">
+        {feedItems.map(
+          (
+            { platform, username, content, icon: Icon, link, date, linear },
+            i
+          ) => (
+            <motion.a
+              key={i}
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, scale: 0.85, y: 50 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: i * 0.2 }}
+              whileHover={{ scale: 1.07 }}
+              className={`relative p-6 rounded-3xl backdrop-blur-xl 
+              bg-linear-to-br ${linear} border border-white/10 shadow-2xl
+              group cursor-pointer transition-all`}
+            >
+              {/* Platform Header */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-xl bg-black/40 border border-white/20">
+                  <Icon size={22} />
                 </div>
-                <p className="text-gray-300 font-light mb-3">{content}</p>
-                <p className="text-gray-500 text-xs">{date}</p>
-              </motion.a>
-            )
-          )}
-        </div>
+                <div className="text-left">
+                  <h4 className="font-semibold">{platform}</h4>
+                  <p className="text-gray-300 text-xs">{username}</p>
+                </div>
+              </div>
+
+              {/* Post Content */}
+              <p className="text-gray-100 text-sm mb-4 leading-relaxed font-light">
+                “{content}”
+              </p>
+
+              {/* Date + Glow */}
+              <div className="text-xs text-gray-300">{date}</div>
+
+              {/* Glow Orb */}
+              <div className="absolute -bottom-4 -right-3 w-16 h-16 bg-white/10 rounded-full blur-xl opacity-0 group-hover:opacity-50 transition"></div>
+            </motion.a>
+          )
+        )}
       </div>
+
+      {/* Floating Motion Elements */}
+      <motion.div
+        animate={{ y: [0, -25, 0] }}
+        transition={{ repeat: Infinity, duration: 4 }}
+        className="absolute left-[12%] top-[18%] w-3 h-3 bg-pink-400 rounded-full"
+      ></motion.div>
+      <motion.div
+        animate={{ y: [0, 30, 0] }}
+        transition={{ repeat: Infinity, duration: 5 }}
+        className="absolute right-[10%] bottom-[15%] w-4 h-4 bg-blue-400 rounded-full"
+      ></motion.div>
     </section>
   );
 };

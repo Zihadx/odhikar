@@ -1,85 +1,118 @@
 "use client";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const newsArticles = [
   {
     title: "Global Awareness Campaign Launched",
     description:
-      "Our international campaign reached over 50,000 people, educating communities about their fundamental rights.",
-    image: "https://i.ibb.co.com/rFsznYx/building-block-3789795.jpg",
-    link: "#",
+      "Our international campaign reached over 50,000 people, educating communities about their rights.",
+    image: "https://i.ibb.co.com/39ch37yJ/campaign.jpg",
     date: "Oct 15, 2025",
   },
   {
     title: "Legal Aid Program Expands",
     description:
       "We now provide free legal support in 5 more regions, empowering more individuals to claim justice.",
-    image: "https://i.ibb.co.com/rFsznYx/building-block-3789795.jpg",
-    link: "#",
+    image: "https://i.ibb.co.com/tw2gW6HQ/legal-aid.jpg",
     date: "Oct 10, 2025",
   },
   {
     title: "Volunteer Network Growth",
     description:
-      "Our volunteer community has grown by 30% this month, making real change happen on the ground.",
-    image: "https://i.ibb.co.com/rFsznYx/building-block-3789795.jpg",
-    link: "#",
+      "Our volunteer community has grown by 30%, enabling more hands in humanitarian efforts.",
+    image: "https://i.ibb.co.com/Mk0r4yZC/V-network.jpg",
     date: "Oct 5, 2025",
   },
 ];
 
 const LatestNews = () => {
+  const [showAll, setShowAll] = useState(false);
+  const visibleItems = showAll ? newsArticles : newsArticles.slice(0, 2);
+
   return (
-    <section className="relative py-20 bg-gray-950 overflow-hidden">
-      {/* Background Aura */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-tr from-indigo-900/20 via-pink-900/10 to-yellow-900/10 blur-3xl"></div>
+    <section className="relative py-28 bg-black text-white overflow-hidden">
+      {/* Background Bokeh Lights */}
+      <div className="absolute -top-40 -left-20 w-[600px] h-[600px] bg-purple-800/20 rounded-full blur-[140px]"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-amber-500/20 rounded-full blur-[140px]"></div>
 
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
-            Latest News & Updates
-          </h2>
-          <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg md:text-xl font-light">
-            Stay informed about our campaigns, initiatives, and awareness
-            programs around the world.
-          </p>
-        </motion.div>
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+        className="text-center mb-24"
+      >
+        <h2 className="text-4xl md:text-6xl font-black bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
+          News That Inspires Change
+        </h2>
+        <p className="text-gray-300 max-w-3xl mx-auto mt-4 text-lg font-light">
+          Explore impactful stories, milestones, and initiatives shaping a
+          better world.
+        </p>
+      </motion.div>
 
-        {/* News Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {newsArticles.map(({ title, description, image, link, date }, i) => (
-            <motion.a
+      {/* Cinematic News Items */}
+      <div className="relative max-w-7xl mx-auto px-6 space-y-36">
+        <AnimatePresence>
+          {visibleItems.map((item, i) => (
+            <motion.div
               key={i}
-              href={link}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
+              initial={{ opacity: 0, x: i % 2 === 0 ? -80 : 80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="flex flex-col bg-black/60 backdrop-blur-md rounded-3xl shadow-xl overflow-hidden hover:scale-105 transition-transform duration-300 cursor-pointer"
+              className={`relative flex flex-col md:flex-row gap-14 items-center 
+              ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}
+            `}
             >
-              <div className="relative h-56 w-full">
-                <img
-                  src={image}
-                  alt={title}
-                  className="object-cover w-full h-full brightness-90 hover:brightness-110 transition duration-300"
+              {/* Image */}
+              <div className="relative group rounded-3xl overflow-hidden shadow-2xl">
+                <motion.img
+                  src={item.image}
+                  alt={item.title}
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ duration: 0.6 }}
+                  className="w-[420px] h-80 object-cover brightness-[0.95] group-hover:brightness-110 duration-500"
                 />
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
+                <div className="absolute bottom-4 left-4 px-4 py-1 bg-white/15 backdrop-blur-md rounded-full text-xs border border-white/20">
+                  {item.date}
+                </div>
               </div>
-              <div className="p-6 text-center">
-                <p className="text-gray-400 text-sm mb-2">{date}</p>
-                <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-                <p className="text-gray-300 font-light">{description}</p>
+
+              {/* Content */}
+              <div className="max-w-lg text-center md:text-left">
+                <h3 className="text-3xl font-bold mb-4 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-gray-300 text-lg leading-relaxed font-light">
+                  {item.description}
+                </p>
               </div>
-            </motion.a>
+            </motion.div>
           ))}
-        </div>
+        </AnimatePresence>
       </div>
+
+      {/* Fancy Button */}
+      {!showAll && (
+        <div className="mt-20 text-center">
+          <motion.button
+            whileHover={{ scale: 1.07 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => setShowAll(true)}
+            className="px-10 py-4 text-lg font-semibold rounded-full
+              bg-linear-to-r from-indigo-500 via-pink-400 to-pink-700 text-white
+              shadow-xl shadow-indigo-500/20
+              hover:shadow-yellow-300/30 transition-all"
+          >
+            Show All News ↓
+          </motion.button>
+        </div>
+      )}
     </section>
   );
 };

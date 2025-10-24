@@ -42,7 +42,10 @@ const CTABanner = () => {
         >
           <a
             href="#GetInvolved"
-            className="px-8 py-4 rounded-full bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 text-white font-bold text-lg shadow-xl hover:scale-105 transition-transform duration-300"
+            className="px-6 py-4 text-lg font-semibold rounded-full
+              bg-linear-to-r from-indigo-500 via-pink-400 to-pink-700 text-white
+              shadow-xl shadow-indigo-500/20
+              hover:shadow-yellow-300/30 transition-all"
           >
             Join the Movement
           </a>

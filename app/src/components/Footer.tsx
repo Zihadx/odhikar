@@ -4,92 +4,101 @@ import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 const Footer = () => {
   const links = ["Home", "About", "Rights", "Projects", "Contact"];
-  const socials = [
+ const socials = [
     { icon: Facebook, href: "#" },
     { icon: Twitter, href: "#" },
     { icon: Instagram, href: "#" },
     { icon: Linkedin, href: "#" },
   ];
 
-  return (
-    <footer className="relative bg-linear-to-t from-black via-gray-900/80 to-transparent border-t border-white/10 backdrop-blur-md text-gray-300 py-14 px-6 overflow-hidden">
-      {/* Ambient Light */}
-      <div className="absolute inset-0 bg-linear-to-r from-indigo-700/10 via-pink-600/10 to-yellow-500/10 blur-3xl"></div>
 
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-        {/* Logo & Tagline */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center md:text-left"
-        >
-          <h2 className="text-2xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
+  return (
+    <footer className="relative bg-black pt-20 pb-10 px-6 overflow-hidden">
+      {/* Floating Aura */}
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-linear-to-r from-indigo-600/15 via-pink-500/15 to-yellow-300/15 blur-3xl"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-3 gap-14">
+        {/* Logo Section */}
+        <div>
+          <h2 className="text-3xl font-extrabold bg-linear-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
             Human Rights
           </h2>
-          <p className="text-sm mt-2 text-gray-400 max-w-sm">
-            Empowering every soul to stand tall — with dignity, freedom, and
-            equality.
+          <p className="text-gray-400 mt-3 text-sm leading-relaxed max-w-sm">
+            We work to protect dignity, freedom and equal rights for every human
+            around the world.
           </p>
-        </motion.div>
 
-        {/* Nav Links */}
-        <motion.ul
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-6 text-sm"
-        >
-          {links.map((link) => (
-            <li
-              key={link}
-              className="hover:text-white transition hover:underline underline-offset-4 cursor-pointer"
+          {/* Newsletter CTA */}
+          <div className="mt-6 flex items-center bg-white/5 border border-white/10 rounded-full overflow-hidden backdrop-blur-md shadow-inner">
+            <input
+              type="email"
+              className="flex-1 px-4 py-2 bg-transparent text-sm focus:outline-none text-gray-200 placeholder-gray-500"
+              placeholder="Subscribe for updates"
+            />
+            <motion.button
+              whileHover={{ scale: 1.08 }}
+              className="px-4 py-2 bg-linear-to-r from-indigo-500 via-pink-500 to-yellow-400 text-black font-semibold text-sm"
             >
-              {link}
-            </li>
-          ))}
-        </motion.ul>
+              Join
+            </motion.button>
+          </div>
+        </div>
 
-        {/* Social Icons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="flex justify-center gap-5"
-        >
-          {socials.map(({ icon: Icon, href }, i) => (
-            <motion.a
-              key={i}
-              href={href}
-              whileHover={{ scale: 1.15 }}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
-            >
-              <Icon size={20} />
-            </motion.a>
-          ))}
-        </motion.div>
+        {/* Menu Links */}
+        <div className="text-center md:text-left">
+          <h4 className="text-white font-semibold text-lg mb-4">
+            Quick Links
+          </h4>
+          <ul className="space-y-3 text-sm">
+            {links.map((link) => (
+              <motion.li
+                key={link}
+                whileHover={{ x: 6 }}
+                className="text-gray-400 hover:text-white transition"
+              >
+                {link}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Social */}
+        <div className="text-center md:text-right">
+          <h4 className="text-white font-semibold text-lg mb-4">Follow Us</h4>
+          <div className="flex md:justify-end justify-center gap-4">
+            {socials.map(({ icon: Icon, href }, i) => (
+              <motion.a
+                key={i}
+                href={href}
+                whileHover={{ scale: 1.2, rotate: 6 }}
+                className="p-3 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition backdrop-blur-sm"
+              >
+                <Icon size={20} className="text-gray-300" />
+              </motion.a>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Divider */}
-      <div className="mt-12 border-t border-white/10"></div>
+      <div className="w-full h-px bg-white/10 my-10"></div>
 
-      {/* Copyright */}
+      {/* Copy */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
+        transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="text-center mt-6 text-gray-400 text-sm"
+        className="text-center text-gray-500 text-sm space-y-1"
       >
-        © {new Date().getFullYear()} HumanRights — All rights reserved.
-        <br />
-        <span className="text-gray-500 text-xs">
-          “When one person stands for justice, humanity rises with them.”
-        </span>
+        <p>© {new Date().getFullYear()} HumanRights — All rights reserved.</p>
+        <p className="text-gray-600 text-xs">
+          “Justice anywhere is a threat to justice everywhere.”
+        </p>
       </motion.div>
+
+      {/* Bottom Glow Line */}
+      <div className="absolute bottom-0 left-0 w-full h-[3px] bg-linear-to-r from-indigo-500 via-pink-500 to-yellow-400"></div>
     </footer>
   );
 };
